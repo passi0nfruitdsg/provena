@@ -25,7 +25,8 @@ const spaceGrotesk = localFont({
 const siteUrl = getSiteUrl();
 const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
 const googleVerification =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "Q3GPVfwSj4Hy3mFE507iNt1_VES61oTwhqCeGlzML4k";
 
 const defaultTitle = "Provena — Fair AI Data Licensing & Usage Receipts";
 const defaultDescription =
