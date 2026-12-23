@@ -10,6 +10,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useEarlyAccess } from "@/components/EarlyAccessContext";
+import { trackEvent } from "@/lib/analytics";
 import { BUY_REQUESTS, type BuyRequestItem, EASE_OUT_EXPO } from "./data";
 
 type RequestDecision = "approved" | "declined" | null;
@@ -255,13 +256,20 @@ export function DataOwnersHeroSection() {
       <div className="flex w-full flex-col items-center justify-center sm:w-auto sm:flex-row">
         <button
           type="button"
-          onClick={openModal}
+          onClick={() => openModal("data_owners_hero_cta")}
           className="w-full cursor-pointer bg-[var(--neutral)] p-[20px] font-mono text-[20px] font-normal leading-none tracking-[-2px] text-[var(--white)] transition-colors duration-200 hover:bg-[#0e0b0f] active:bg-[var(--neutral-n75)] active:text-[var(--neutral)] sm:w-auto lg:text-[24px]"
         >
           Request Access
         </button>
         <Link
           href="/ai-teams"
+          onClick={() =>
+            trackEvent("cta_secondary_click", {
+              label: "Find licensed data",
+              href: "/ai-teams",
+              source: "data_owners_hero",
+            })
+          }
           className="w-full bg-[var(--grey)] p-[20px] text-center font-mono text-[20px] font-normal leading-none tracking-[-2px] text-[var(--neutral)] transition-colors duration-200 hover:bg-[var(--grey-2)] sm:w-auto lg:text-[24px]"
         >
           Find licensed data

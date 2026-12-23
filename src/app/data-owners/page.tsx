@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "For Data Owners — Provena",
   description:
     "License your articles, audio, video, images, and research on your own terms. Track every access in plain language and keep 90% via automatic monthly payouts.",
+  alternates: {
+    canonical: "/data-owners",
+  },
+  openGraph: {
+    title: "For Data Owners — Provena",
+    description:
+      "License your articles, audio, video, images, and research on your own terms. Track every access in plain language and keep 90% via automatic monthly payouts.",
+    url: "/data-owners",
+  },
 };
 
 export default function DataOwnersPage() {

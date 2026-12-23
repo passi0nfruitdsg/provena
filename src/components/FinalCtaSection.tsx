@@ -8,6 +8,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useEarlyAccess } from "./EarlyAccessContext";
+import { trackEvent } from "@/lib/analytics";
 
 interface RetrievalEntry {
   id: string;
@@ -428,7 +429,7 @@ export function FinalCtaSection() {
                     type="button"
                     onClick={(e) => {
                       if (e.detail > 0) e.currentTarget.blur();
-                      openModal();
+                      openModal("final_cta");
                     }}
                     className="nav-cta-tile w-full !py-[16px] text-center !text-[20px] sm:w-auto sm:!py-[20px] lg:!text-[24px] lg:whitespace-nowrap"
                   >
@@ -438,6 +439,11 @@ export function FinalCtaSection() {
                   <Link
                     href="/ai-teams"
                     onClick={(e) => {
+                      trackEvent("cta_secondary_click", {
+                        label: "Find licensed data",
+                        href: "/ai-teams",
+                        source: "final_cta",
+                      });
                       if (e.detail > 0) e.currentTarget.blur();
                     }}
                     className="nav-link-tile w-full !py-[16px] text-center !text-[20px] sm:w-auto sm:!py-[20px] lg:!text-[24px] lg:whitespace-nowrap"

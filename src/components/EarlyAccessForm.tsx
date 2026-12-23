@@ -14,6 +14,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { WordmarkCollapse } from "./WordmarkCollapse";
+import { trackEvent } from "@/lib/analytics";
 
 type AudienceRole = "data-owner" | "ai-team" | "partner";
 type ConfirmZoomStage = "idle" | "yellow" | "logo" | "clearing" | "zoom" | "done";
@@ -181,12 +182,25 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps) {
       nextErrors.email = "Please enter a valid email address.";
     }
     setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    return nextErrors;
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!validateStep2()) return;
+    const validationErrors = validateStep2();
+    if (Object.keys(validationErrors).length > 0) {
+      trackEvent("early_access_validation_error", {
+        role,
+        missing_name: Boolean(validationErrors.name),
+        invalid_email: Boolean(validationErrors.email),
+      });
+      return;
+    }
+    trackEvent("early_access_submitted", {
+      role,
+      book_demo: bookDemo,
+      has_note: Boolean(note.trim()),
+    });
     setSubmitted(true);
     onSuccess?.();
   }
@@ -341,6 +355,9 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps) {
                     onMouseEnter={() => setHoveredRole(option.id)}
                     onFocus={() => setHoveredRole(option.id)}
                     onClick={() => {
+                      trackEvent("early_access_role_selected", {
+                        role: option.id,
+                      });
                       setRole(option.id);
                       setHoveredRole(option.id);
                       setStep(2);
@@ -537,7 +554,10 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps) {
             <div className="flex w-full flex-col gap-0 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
-                onClick={() => setStep(1)}
+                onClick={() => {
+                  trackEvent("early_access_step_back", { role });
+                  setStep(1);
+                }}
                 className="btn-ghost-tile w-full text-center text-[20px] sm:w-auto sm:text-[24px]"
               >
                 Back

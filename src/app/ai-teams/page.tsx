@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "For AI Teams — Provena",
   description:
     "Build AI on clean, legally licensed data. Verified, domain-specific datasets with explicit owner permission, one standard license, and exportable audit receipts.",
+  alternates: {
+    canonical: "/ai-teams",
+  },
+  openGraph: {
+    title: "For AI Teams — Provena",
+    description:
+      "Build AI on clean, legally licensed data. Verified, domain-specific datasets with explicit owner permission, one standard license, and exportable audit receipts.",
+    url: "/ai-teams",
+  },
 };
 
 export default function AiTeamsPage() {

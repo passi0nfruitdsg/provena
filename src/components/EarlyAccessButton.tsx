@@ -5,11 +5,13 @@ import { useEarlyAccess } from "./EarlyAccessContext";
 interface EarlyAccessButtonProps {
   label?: string;
   className?: string;
+  analyticsSource?: string;
 }
 
 export function EarlyAccessButton({
   label = "Request Access",
   className = "nav-cta-tile inline-block",
+  analyticsSource = "early_access_button",
 }: EarlyAccessButtonProps) {
   const { openModal } = useEarlyAccess();
 
@@ -18,7 +20,7 @@ export function EarlyAccessButton({
       type="button"
       onClick={(e) => {
         if (e.detail > 0) e.currentTarget.blur();
-        openModal();
+        openModal(analyticsSource);
       }}
       className={className}
     >

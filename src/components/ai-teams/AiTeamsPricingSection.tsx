@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEarlyAccess } from "@/components/EarlyAccessContext";
+import { trackEvent } from "@/lib/analytics";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -381,7 +382,13 @@ export function AiTeamsPricingSection() {
               onHoverChange={(hovered) =>
                 setHoveredId(hovered ? tier.id : null)
               }
-              onAction={() => openModal()}
+              onAction={() => {
+                trackEvent("pricing_tier_cta_click", {
+                  tier: tier.id,
+                  label: tier.ctaLabel,
+                });
+                openModal(`pricing_${tier.id}`);
+              }}
             />
           ))}
         </div>

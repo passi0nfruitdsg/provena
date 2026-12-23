@@ -14,6 +14,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { WordmarkCollapse } from "./WordmarkCollapse";
+import { trackEvent } from "@/lib/analytics";
 
 const EXPLORE_LINKS = [
   { label: "For Data Owners", href: "/data-owners" },
@@ -155,10 +156,12 @@ export function Footer() {
     e.preventDefault();
     const trimmed = email.trim();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      trackEvent("newsletter_validation_error", { location: "footer" });
       setHasError(true);
       setStatusMessage("Please enter a valid email address.");
       return;
     }
+    trackEvent("newsletter_subscribed", { location: "footer" });
     setHasError(false);
     setEmail("");
     setStatusMessage("You’re subscribed to monthly insights.");
@@ -300,6 +303,10 @@ export function Footer() {
                       <Link
                         href={item.href}
                         onClick={(e) => {
+                          trackEvent("footer_nav_click", {
+                            label: item.label,
+                            href: item.href,
+                          });
                           if (e.detail > 0) e.currentTarget.blur();
                         }}
                         className="footer-link-tile text-[16px] lg:text-[24px]"
@@ -324,6 +331,10 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => {
+                          trackEvent("outbound_click", {
+                            label: item.label,
+                            location: "footer_socials",
+                          });
                           if (e.detail > 0) e.currentTarget.blur();
                         }}
                         className="footer-link-tile text-[16px] lg:text-[24px]"
@@ -347,6 +358,10 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => {
+                        trackEvent("outbound_click", {
+                          label: "hello@provena.io",
+                          location: "footer_contact",
+                        });
                         if (e.detail > 0) e.currentTarget.blur();
                       }}
                       className="footer-link-tile text-[16px] lg:text-[24px]"

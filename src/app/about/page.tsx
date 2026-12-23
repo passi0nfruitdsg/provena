@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "About — Provena",
   description:
     "AI should reward the people who make it possible. Provena starts by asking permission, showing plain proof, and delivering fair monthly bank payouts.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About — Provena",
+    description:
+      "AI should reward the people who make it possible. Provena starts by asking permission, showing plain proof, and delivering fair monthly bank payouts.",
+    url: "/about",
+  },
 };
 
 export default function AboutPage() {

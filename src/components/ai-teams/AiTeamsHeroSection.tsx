@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useEarlyAccess } from "@/components/EarlyAccessContext";
+import { trackEvent } from "@/lib/analytics";
 import {
   AI_TEAMS_METRICS,
   AI_TEAMS_SIDEBAR_ITEMS,
@@ -317,7 +318,7 @@ export function AiTeamsHeroSection() {
           type="button"
           onClick={(e) => {
             if (e.detail > 0) e.currentTarget.blur();
-            openModal();
+            openModal("ai_teams_hero_cta");
           }}
           className="w-full cursor-pointer bg-[var(--neutral)] p-[20px] font-mono text-[20px] font-normal leading-none tracking-[-2px] text-[var(--white)] transition-colors duration-200 hover:bg-[#0e0b0f] active:bg-[var(--neutral-n75)] active:text-[var(--neutral)] sm:w-auto lg:text-[24px]"
         >
@@ -325,6 +326,13 @@ export function AiTeamsHeroSection() {
         </button>
         <Link
           href="/data-owners"
+          onClick={() =>
+            trackEvent("cta_secondary_click", {
+              label: "For data owners",
+              href: "/data-owners",
+              source: "ai_teams_hero",
+            })
+          }
           className="w-full bg-[var(--grey)] p-[20px] text-center font-mono text-[20px] font-normal leading-none tracking-[-2px] text-[var(--neutral)] transition-colors duration-200 hover:bg-[var(--grey-2)] sm:w-auto lg:text-[24px]"
         >
           For data owners
@@ -439,7 +447,7 @@ export function AiTeamsHeroSection() {
                       type="button"
                       onClick={() => {
                         setHeroMenuOpen(false);
-                        openModal();
+                        openModal("ai_teams_dashboard_logout");
                       }}
                       className="w-full cursor-pointer bg-[var(--foundation-red-r50)] p-[20px] text-left font-mono text-[20px] font-normal leading-none tracking-[-2px] text-[var(--neutral)]"
                     >
@@ -472,7 +480,7 @@ export function AiTeamsHeroSection() {
                       </span>
                       <button
                         type="button"
-                        onClick={openModal}
+                        onClick={() => openModal("ai_teams_dashboard_logout")}
                         className="cursor-pointer bg-[var(--foundation-red-r50)] p-[12px] font-mono text-[18px] font-light leading-none tracking-[-2px] text-[var(--neutral)] transition-opacity hover:opacity-80"
                       >
                         Log Out

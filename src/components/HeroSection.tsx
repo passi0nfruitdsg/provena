@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useEarlyAccess } from "@/components/EarlyAccessContext";
+import { trackEvent } from "@/lib/analytics";
 
 const SIDEBAR_ITEMS = [
   "Overview",
@@ -239,13 +240,20 @@ export function HeroSection() {
         <div className="flex w-full flex-col items-center justify-center sm:w-auto sm:flex-row">
           <button
             type="button"
-            onClick={openModal}
+            onClick={() => openModal("hero_cta")}
             className="w-full cursor-pointer bg-[var(--neutral)] p-[20px] font-mono text-[20px] font-normal leading-none tracking-[-2px] text-[var(--white)] transition-colors duration-200 hover:bg-[#0e0b0f] active:bg-[var(--neutral-n75)] active:text-[var(--neutral)] sm:w-auto lg:text-[24px]"
           >
             Request Access
           </button>
           <Link
             href="/ai-teams"
+            onClick={() =>
+              trackEvent("cta_secondary_click", {
+                label: "Find licensed data",
+                href: "/ai-teams",
+                source: "hero",
+              })
+            }
             className="w-full bg-[var(--grey)] p-[20px] text-center font-mono text-[20px] font-normal leading-none tracking-[-2px] text-[var(--neutral)] transition-colors duration-200 hover:bg-[var(--grey-2)] sm:w-auto lg:text-[24px]"
           >
             Find licensed data
@@ -380,7 +388,7 @@ export function HeroSection() {
                       </span>
                       <button
                         type="button"
-                        onClick={openModal}
+                        onClick={() => openModal("hero_dashboard_logout")}
                         className="cursor-pointer bg-[var(--foundation-red-r50)] p-[12px] font-mono text-[18px] font-light leading-none tracking-[-2px] text-[var(--neutral)] transition-opacity hover:opacity-80"
                       >
                         Log Out

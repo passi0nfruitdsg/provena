@@ -1,0 +1,18 @@
+# Provena
+
+> Fair AI data licensing, verifiable usage receipts, and automatic monthly bank payouts for creators and businesses — and legally licensed, domain-specific datasets for AI teams.
+
+## Key Facts
+- **Who Provena serves**: Content creators, publishers, researchers, and businesses (Data Owners) on one side; AI engineering and compliance teams (AI Teams) on the other.
+- **Pricing for Data Owners**: Free to upload and list. Provena takes a 10% platform fee only when earnings occur; creators keep 90% via automatic monthly bank payouts.
+- **Supported Payout Currencies**: USD, EUR, and NGN at launch.
+- **Copyright & Control**: Creators retain full copyright, can block specific buyers, require manual approval per request, or remove any file within 24 hours with no long-term lock-in.
+- **AI Team Plans**: Pay-As-You-Go (per verified access event), Growth (monthly credits, API access, consolidated receipts), and Custom (dedicated datasets, custom licensing, SLA).
+
+## Pages
+- `/` — Overview, live dashboard preview, creator vs. AI team comparison, FAQ, and early access.
+- `/data-owners` — Licensing terms, supported content types (articles, audio, video, images, research), buyer request approvals, and 90/10 payout breakdown.
+- `/ai-teams` — Verified dataset collections, usage receipts, compliance audit trails, and pricing tiers.
+- `/case-studies` — Real-world examples of data owners receiving per-use receipts and AI teams training on licensed data.
+- `/about` — Provena's data standards, promises (removal within 24h, no resale, encryption, audit trail), and payout infrastructure.
+- `/get-started` — Early access application for data owners, AI teams, and partners.

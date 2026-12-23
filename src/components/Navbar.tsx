@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEarlyAccess } from "./EarlyAccessContext";
+import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { href: "/data-owners", label: "Data Owners" },
@@ -276,6 +277,11 @@ export function Navbar() {
                       onClick={(e) => {
                         setPressedHref(null);
                         setPendingHref(item.href);
+                        trackEvent("nav_link_click", {
+                          label: item.label,
+                          href: item.href,
+                          viewport: "desktop",
+                        });
                         if (e.detail > 0) e.currentTarget.blur();
                       }}
                       data-active={
@@ -298,7 +304,7 @@ export function Navbar() {
               type="button"
               onClick={(e) => {
                 if (e.detail > 0) e.currentTarget.blur();
-                openModal();
+                openModal("navbar_desktop");
               }}
               className="nav-cta-tile whitespace-nowrap"
             >
@@ -414,6 +420,11 @@ export function Navbar() {
                           setPressedHref(null);
                           setPendingHref(item.href);
                           setMobileOpen(false);
+                          trackEvent("nav_link_click", {
+                            label: item.label,
+                            href: item.href,
+                            viewport: "mobile",
+                          });
                           if (e.detail > 0) e.currentTarget.blur();
                         }}
                         data-active={
@@ -436,7 +447,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
-                  openModal();
+                  openModal("navbar_mobile");
                 }}
                 className="nav-cta-tile block w-full text-left"
               >

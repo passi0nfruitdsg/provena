@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useEarlyAccess } from "@/components/EarlyAccessContext";
+import { trackEvent } from "@/lib/analytics";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -63,7 +64,7 @@ export function CaseStudiesCtaSection({
               type="button"
               onClick={(e) => {
                 if (e.detail > 0) e.currentTarget.blur();
-                openModal();
+                openModal(`${sectionId}_cta`);
               }}
               className="nav-cta-tile w-full text-center !text-[20px] sm:w-auto lg:!text-[24px] lg:whitespace-nowrap"
             >
@@ -73,6 +74,11 @@ export function CaseStudiesCtaSection({
             <Link
               href="/ai-teams"
               onClick={(e) => {
+                trackEvent("cta_secondary_click", {
+                  label: "Find licensed data",
+                  href: "/ai-teams",
+                  source: sectionId,
+                });
                 if (e.detail > 0) e.currentTarget.blur();
               }}
               className="nav-link-tile w-full text-center !text-[20px] sm:w-auto lg:!text-[24px] lg:whitespace-nowrap"

@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
+
+export const metadata: Metadata = {
+  title: "Get Started — Provena",
+  description:
+    "Join Provena early access to protect and monetize your content or license verified datasets for your AI team.",
+  alternates: {
+    canonical: "/get-started",
+  },
+  openGraph: {
+    title: "Get Started — Provena",
+    description:
+      "Join Provena early access to protect and monetize your content or license verified datasets for your AI team.",
+    url: "/get-started",
+  },
+};
 
 export default function GetStartedPage() {
   return (
